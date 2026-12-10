@@ -1,0 +1,22 @@
+{
+  "name": "discord-mod-bot",
+  "version": "1.0.0",
+  "description": "Portfolio Discord moderation & role bot — kick, ban, timeout, warn, purge, reaction roles",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/kick.js && node --check commands/ban.js && node --check commands/timeout.js && node --check commands/warn.js && node --check commands/warnings.js && node --check commands/purge.js && node --check commands/role.js && node --check utils/warningsStore.js && node --check utils/permissions.js",
+    "test": "node --test test/warningsStore.test.js test/permissions.test.js"
+  },
+  "keywords": ["discord", "bot", "moderation", "discord.js"],
+  "author": "Root",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^16.4.7"
+  }
+}
