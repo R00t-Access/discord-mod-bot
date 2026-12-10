@@ -5,9 +5,23 @@ A ready-to-deploy Discord moderation bot. Kick, ban, timeout, warn, purge, self-
 **No coding required.** Everything is configured through `.env` and `config.json`.
 
 
-> BotBench **Lite** (free) — moderation & roles. Want Docker, SQLite/Postgres, mod-log audit trail? See the Pro edition on BotBench.
+> RootBench **Lite** (free) — moderation & roles.
 >
 > Not affiliated with or endorsed by Discord Inc.
+
+## Upgrade to Pro
+
+Pro adds:
+
+- SQLite (default) or Postgres storage instead of flat JSON files
+- Live mod-log channel embeds
+- Queryable audit trail with `/modlog`
+- Docker, docker-compose, Railway, and Render deploy configs
+
+**[Get Moderation & Roles Bot Pro — $15](https://rootbench.gumroad.com/l/tafxbn)**
+
+Browse the [full RootBench store](https://rootbench.gumroad.com) or grab every Pro bot in the [All-Access Bundle — $39](https://rootbench.gumroad.com/l/mtlwwp).
+
 ## Features
 
 | Command | What it does |
