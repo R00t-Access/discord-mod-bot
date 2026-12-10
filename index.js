@@ -12,12 +12,15 @@ const {
   Events,
 } = require('discord.js');
 const { WarningsStore } = require('./utils/warningsStore');
+const { loadConfig, parseColor } = require('./utils/config');
 
 const token = process.env.DISCORD_TOKEN;
 if (!token) {
   console.error('Missing DISCORD_TOKEN. Copy .env.example to .env and fill it in.');
   process.exit(1);
 }
+
+const config = loadConfig(__dirname);
 
 const client = new Client({
   intents: [
@@ -29,6 +32,8 @@ const client = new Client({
   partials: [Partials.Message, Partials.Channel, Partials.Reaction],
 });
 
+client.config = config;
+client.embedColor = parseColor(config.embedColor, 0xed4245);
 client.commands = new Collection();
 client.warnings = new WarningsStore(path.join(__dirname, 'data', 'warnings.json'));
 client.reactionRoles = new Map();
@@ -84,7 +89,9 @@ async function handleReaction(reaction, user, add) {
   }
 }
 
-client.on(Events.MessageReactionAdd, (reaction, user) => handleReaction(reaction, user, true));
-client.on(Events.MessageReactionRemove, (reaction, user) => handleReaction(reaction, user, false));
+if (config.features?.reactionRoles !== false) {
+  client.on(Events.MessageReactionAdd, (reaction, user) => handleReaction(reaction, user, true));
+  client.on(Events.MessageReactionRemove, (reaction, user) => handleReaction(reaction, user, false));
+}
 
 client.login(token);

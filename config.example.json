@@ -1,0 +1,17 @@
+{
+  "embedColor": "#ED4245",
+  "modLogChannelId": "",
+  "allowedSelfRoles": [],
+  "reactionRolesPersist": true,
+  "messages": {
+    "warnDm": "You have been warned in {guild}: {reason}",
+    "kickDm": "You were kicked from {guild}: {reason}",
+    "banDm": "You were banned from {guild}: {reason}"
+  },
+  "features": {
+    "dmOnWarn": false,
+    "dmOnKick": false,
+    "dmOnBan": false,
+    "reactionRoles": true
+  }
+}
